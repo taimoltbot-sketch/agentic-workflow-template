@@ -1,0 +1,46 @@
+{
+  "name": "agentic-workflow-template",
+  "version": "0.1.0",
+  "description": "AI Agent 驅動的開發工作流模板",
+  "skills": {
+    "directory": ".agent/skills",
+    "prompts": ".agent/prompts"
+  },
+  "mcp": {
+    "servers": [
+      {
+        "name": "plane-mcp",
+        "enabled": true,
+        "config": {
+          "api_url": "${PLANE_API_URL}",
+          "api_key": "${PLANE_API_KEY}",
+          "workspace": "${PLANE_WORKSPACE}"
+        }
+      },
+      {
+        "name": "github-mcp",
+        "enabled": true,
+        "config": {
+          "token": "${GITHUB_TOKEN}"
+        }
+      },
+      {
+        "name": "filesystem-mcp",
+        "enabled": true,
+        "config": {
+          "allowed_paths": ["./"]
+        }
+      }
+    ]
+  },
+  "workflow": {
+    "phases": [
+      "init",
+      "plan",
+      "develop",
+      "review",
+      "deploy",
+      "operate"
+    ]
+  }
+}
